@@ -286,3 +286,44 @@ a.info__value:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ===== v2 additions ===== */
+/* Portrait: capped size so the image is never upscaled into blur */
+.portrait { max-width: 400px; margin-left: auto; }
+.portrait__frame { aspect-ratio: 10 / 11; }
+.portrait__frame img { image-rendering: auto; }
+
+/* Status pill */
+.status { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 6px 14px; font-size: .82rem; font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.status__dot { width: 8px; height: 8px; border-radius: 50%; background: #1f9d6b; box-shadow: 0 0 0 0 rgba(31,157,107,.5); animation: ping 2.4s infinite; }
+@keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(31,157,107,0); } 100% { box-shadow: 0 0 0 0 rgba(31,157,107,0); } }
+
+/* Reveal: elements fade up once; sections themselves never disappear */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--i, 0) * 80ms); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+.work-card[hidden] { display: none; }
+
+/* Skill bars */
+.skill__body { flex: 1; min-width: 0; }
+.skill__meta { margin-bottom: 8px; }
+.skill__bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.skill__bar i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 2px; transition: width 1.1s cubic-bezier(.2,.7,.2,1) .2s; }
+.skill.is-in .skill__bar i { width: var(--w); }
+
+/* Testimonial marquee */
+.test-marquee { overflow: hidden; margin-top: 8px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.test-row { display: flex; width: max-content; margin-bottom: 20px; animation: slide 70s linear infinite; }
+.test-row--rev { animation-direction: reverse; animation-duration: 80s; }
+.test-marquee:hover .test-row { animation-play-state: paused; }
+.test { flex: none; width: 360px; margin: 0 20px 0 0; break-inside: auto; }
+.avatar { display: grid; place-items: center; color: #fff; font-size: .8rem; font-weight: 700; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.info .info__label + .info__value { margin-bottom: 2px; }
+#clock { margin-top: 2px; }
+@media (max-width: 980px) { .portrait { margin: 0 auto; } }
+@media (max-width: 640px) { .test { width: 290px; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; }
+  .skill__bar i { width: var(--w); }
+  .test-marquee { overflow-x: auto; }
+}
