@@ -8,8 +8,8 @@
   --ink-3: #7a8594;
   --line: #e1e5eb;
   --navy: #13294b;
-  --blue: #2557d6;
-  --blue-soft: #e8eefc;
+  --blue: #3a6ff0;
+  --blue-soft: #eaf1ff;
   --red: #b4372f;
   --radius: 6px;
   --shadow: 0 1px 2px rgba(14, 26, 43, .05), 0 8px 24px -12px rgba(14, 26, 43, .12);
@@ -227,7 +227,7 @@ code { font-size: .85em; background: var(--blue-soft); padding: 1px 6px; border-
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .blog-card { display: flex; flex-direction: column; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s; }
 .blog-card:hover { border-color: var(--blue); }
-.blog-card__thumb { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--navy), #2b4a86) center / cover no-repeat; }
+.blog-card__thumb { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--navy), #4f80f5) center / cover no-repeat; }
 .blog-card__body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
 .blog-card__meta { margin-bottom: 8px; font-size: .78rem; font-weight: 600; color: var(--blue); }
 .blog-card__title { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.35; font-weight: 700; color: var(--navy); }
@@ -327,3 +327,11 @@ a.info__value:hover { text-decoration: underline; }
   .skill__bar i { width: var(--w); }
   .test-marquee { overflow-x: auto; }
 }
+
+/* Longer hero title */
+.hero__title { font-size: clamp(2.3rem, 4.4vw, 3.8rem); }
+
+/* Skill icons */
+.skill__icon { background: var(--bg); border: 1px solid var(--line); }
+.skill__icon img { width: 28px; height: 28px; object-fit: contain; }
+.blog-card__thumb { background-color: var(--blue-soft); background-size: cover; background-position: center; }
