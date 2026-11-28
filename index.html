@@ -10,6 +10,7 @@
 </head>
 <body>
   <div class="scroll-progress"><div class="scroll-progress__bar"></div></div>
+  <div class="scroll-balloon" aria-hidden="true"><span class="scroll-balloon__idx"></span><span class="scroll-balloon__title"></span></div>
 
   <header class="header">
     <div class="container header__inner">
@@ -269,13 +270,31 @@
     tick(); setInterval(tick, 30000);
 
     // Scroll progress
-    const bar = $(".scroll-progress__bar");
-    let ticking = false;
+    const bar = $(".scroll-progress__bar"), balloon = $(".scroll-balloon");
+    const bIdx = $(".scroll-balloon__idx", balloon), bTitle = $(".scroll-balloon__title", balloon);
+    const names = { home: "Home", services: "Services", work: "Recent Works", resume: "Resume", skills: "Skills", testimonials: "Client Stories", blog: "Blog", contact: "Contact" };
+    const secs = $$("main section[id]");
+    let ticking = false, hideTimer, lastId = "";
     addEventListener("scroll", () => {
       if (ticking) return; ticking = true;
       requestAnimationFrame(() => {
         const max = document.documentElement.scrollHeight - innerHeight;
-        bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + "%"; ticking = false;
+        const p = max > 0 ? Math.min(Math.max(scrollY / max, 0), 1) : 0;
+        bar.style.width = p * 100 + "%";
+
+        // Section balloon: follows the scroll position, fades out when scrolling stops
+        let cur = secs[0];
+        secs.forEach(sec => { if (sec.getBoundingClientRect().top <= innerHeight * 0.4) cur = sec; });
+        if (cur.id !== lastId) {
+          lastId = cur.id;
+          bIdx.textContent = String(secs.indexOf(cur) + 1).padStart(2, "0");
+          bTitle.textContent = names[cur.id] || cur.id;
+        }
+        balloon.style.top = 90 + p * (innerHeight - 180) + "px";
+        balloon.classList.add("is-visible");
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => balloon.classList.remove("is-visible"), 900);
+        ticking = false;
       });
     }, { passive: true });
 
