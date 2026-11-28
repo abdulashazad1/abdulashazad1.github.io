@@ -348,3 +348,4 @@ a.info__value:hover { text-decoration: underline; }
 .scroll-balloon__idx { padding: 2px 7px; font-size: .7rem; background: var(--blue); border-radius: 4px; }
 @media (max-width: 640px) { .scroll-balloon { right: 18px; font-size: .75rem; } }
 @media (prefers-reduced-motion: reduce) { .scroll-balloon { transition: opacity .1s; transform: none; } }
+.blog-card[hidden] { display: none; }
