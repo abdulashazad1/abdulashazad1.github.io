@@ -363,7 +363,9 @@
         posts.forEach((p, i) => {
           const c = cards[i]; if (!c) return;
           const mins = Math.ceil(p.content.trim().split(/\s+/).length / 200);
-          if (p.thumbnail) Object.assign($(".blog-card__thumb", c).style, { backgroundImage: `url('${p.thumbnail}')`, backgroundSize: "cover", backgroundPosition: "center" });
+          const thumbs = ["img/blog-tokens.svg", "img/blog-dark-ui.svg", "img/blog-accordion.svg"];
+          const t = (p.thumbnail || thumbs[i % 3]).replace(/["\\\n\r]/g, "");
+          $(".blog-card__thumb", c).style.backgroundImage = `url("${t}")`;
           $(".blog-card__meta", c).textContent = `${p.category || "Design"} • ${mins} min`;
           $(".blog-card__title", c).textContent = p.title;
           $(".blog-card__text", c).textContent = p.excerpt || p.content.slice(0, 120) + "...";
