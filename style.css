@@ -335,3 +335,16 @@ a.info__value:hover { text-decoration: underline; }
 .skill__icon { background: var(--bg); border: 1px solid var(--line); }
 .skill__icon img { width: 28px; height: 28px; object-fit: contain; }
 .blog-card__thumb { background-color: var(--blue-soft); background-size: cover; background-position: center; }
+
+/* Section balloon beside the scrollbar */
+.scroll-balloon {
+  position: fixed; right: 26px; top: 90px; z-index: 90; display: flex; align-items: center; gap: 10px;
+  padding: 9px 16px 9px 12px; background: var(--navy); color: #fff; border-radius: 8px;
+  font-size: .82rem; font-weight: 600; letter-spacing: .01em; box-shadow: 0 10px 30px -10px rgba(14,26,43,.45);
+  opacity: 0; transform: translateX(10px); pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+}
+.scroll-balloon::after { content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; background: var(--navy); transform: translateY(-50%) rotate(45deg); border-radius: 2px; }
+.scroll-balloon.is-visible { opacity: 1; transform: none; }
+.scroll-balloon__idx { padding: 2px 7px; font-size: .7rem; background: var(--blue); border-radius: 4px; }
+@media (max-width: 640px) { .scroll-balloon { right: 18px; font-size: .75rem; } }
+@media (prefers-reduced-motion: reduce) { .scroll-balloon { transition: opacity .1s; transform: none; } }
